@@ -1,0 +1,11 @@
+[package]
+name = "irl_dice_rolling"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+futures-util = "0.3"
+tokio = {version= "1.53.1", features = ["full"]} 
+tokio-tungstenite = "0.30.0"
+nokhwa = {version = "0.10", features = ["input-native"]} 
+image = {version = "0.24", features = ["png"]}
