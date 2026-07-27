@@ -9,13 +9,20 @@ use tokio_tungstenite::accept_async;
 use futures_util::{StreamExt, SinkExt};
 
 mod camera;
+mod window;
 
 #[tokio::main]
 async fn main() {
     let listener = TcpListener::bind("127.0.0.1:9001").await.unwrap();
     let current_connections = Arc::new(AtomicI32::new(0));
     camera::take_picture_and_store();
-
+    
+    tokio::spawn(async move {
+        match window::win_main() {
+            Ok(v) => println!("Window main exited with: {v:?}"),
+            Err(e) => println!("Window main exited with: {e:?}")
+        };
+    });
 
     while let Ok((stream, _)) = listener.accept().await {
         let count = current_connections.fetch_add(1, Ordering::SeqCst) + 1;

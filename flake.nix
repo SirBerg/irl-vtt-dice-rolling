@@ -24,6 +24,8 @@
             pkgs.llvmPackages_latest.clang
             pkgs.llvmPackages_latest.lld
             pkgs.pkg-config
+	    pkgs.libx11
+	    pkgs.libxcursor
           ];
 
           shellHook = ''
@@ -37,7 +39,8 @@
             export LIBCLANG_PATH="$(dirname "$LIBCLANG_SO")"
             export LIBCLANG="$LIBCLANG_SO"
             export LD_LIBRARY_PATH="$LIBCLANG_PATH:$LD_LIBRARY_PATH"
-
+	    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${pkgs.libx11}/lib:${pkgs.libxcursor}/lib"
+	    echo ${pkgs.libx11}
             echo "Using LIBCLANG=$LIBCLANG"
             echo "Using LIBCLANG_PATH=$LIBCLANG_PATH"
             ls -la "$LIBCLANG_PATH"/libclang.so* || true
